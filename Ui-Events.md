@@ -4,6 +4,7 @@ link: [live pagina](https://nadirelm.github.io/fix-the-flow-ui-events/)
 
 ## Analyseren
 Ik heb research gedaan op Google. Ik heb voornamelijk gekeken naar hoe DeviceMotionEvent() werkt en hoe ik die moet implementeren in mijn website. Ik heb het volgende gevonden dat mij heeft geholpen bij het meten van de x en y as:
+
 [DeviceMotionEvent.acceleration](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/acceleration) Read only
 An object giving the acceleration of the device on the three axis X, Y and Z. Acceleration is expressed in [m/s²](https://en.wikipedia.org/wiki/Meter_per_second_squared).
 
