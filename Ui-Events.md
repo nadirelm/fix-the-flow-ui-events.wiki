@@ -53,6 +53,7 @@ JavaScript
     })
 ```
 ## MotionDevice
+Dit was de grootste uitdaging van de opdracht. De code vraagt eerst toestemming aan het apparaat voor zijn sensoren daarna toont die de x en y coordinaten in de html. Daarnaas heb ik de coordinaten afgerond op 1 decimaal met .toFixed(1).
 
 HTML
 ``` HTML
