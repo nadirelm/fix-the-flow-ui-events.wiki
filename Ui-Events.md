@@ -64,32 +64,34 @@ HTML
 ```
 JavaScript
 ``` JS
- if ( location.protocol != "https:" ) {
+    // check of pagina https is
+    if ( location.protocol != "https:" ) {
         location.href = "https:" + window.location.href.substring( window.location.protocol.length );
     }
     function permission () {
         if ( typeof( DeviceMotionEvent ) !== "undefined" && typeof( DeviceMotionEvent.requestPermission ) === "function" ) {
-            // (optional) Do something before API request prompt.
             DeviceMotionEvent.requestPermission()
                 .then( response => {
-                    // (optional) Do something after API prompt dismissed.
                     if ( response == "granted" ) {
+
+                        // Weergeven in op site
                         window.addEventListener( "devicemotion", (e) => {
-                            setTimeout(function() {
-                                const x = e.rotationRate.beta.toFixed(1) + ' X';
-                                const y = e.rotationRate.alpha.toFixed(1) + ' Y';
-                                accelerationCords.innerHTML = x + " " + y;
-                            }, delayInMilliseconds);
+                            const x = e.rotationRate.beta.toFixed(1) + ' X';
+                            const y = e.rotationRate.alpha.toFixed(1) + ' Y';
+                            accelerationCords.innerHTML = x + " " + y;
                         })
                     }
                 })
                 .catch( console.error )
         } else {
-            alert( "Er ging iets mis bij het ophalen van informatie." );
+            // Fout melding
+            alert( "Jouw apparaat ondersteund deze functie niet." );
         }
     }
+    // Toestemming vragen aan toestel voor gebruik sensoren.
     const btn = document.getElementById( "requestDeviceMotion" );
     btn.addEventListener( "click", permission );
 ```
 
+## Testen
 
