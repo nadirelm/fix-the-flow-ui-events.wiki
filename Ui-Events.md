@@ -94,4 +94,8 @@ JavaScript
 ```
 
 ## Testen
+Screen van site:
+<img width="672" alt="Scherm­afbeelding 2023-12-13 om 12 14 40" src="https://github.com/nadirelm/fix-the-flow-ui-events/assets/89882216/b62ffb8d-584a-45dc-ae1a-7976ffe30e00">
 
+Screen op toestel die coordinates weergeeft.
+![IMG_8178](https://github.com/nadirelm/fix-the-flow-ui-events/assets/89882216/39944853-f819-4753-a3fc-4ffd1445936a)
