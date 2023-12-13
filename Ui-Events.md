@@ -23,6 +23,14 @@ Bij deze opdracht ga ik het volgende doen in javascript. Ik ga met behulp van ev
 ## Click, double click en keydown
 Met deze code heb ik ervoor gezorgd dat als er een click, double click of keydown wordt uitgevoerd de knop zelf van kleur veranderd door middel van het togglen van een class. Om de key toetewijzen heb ik de codes opgezocht van de keys, bijvoorbeeld dat keycode 71 G is. De code spreekt eigenlijk voor zich en comments zijn niet echt nodig.
 
+``` HTML
+<button id="onClick">Click</button>
+<button id="doubleClick">Double click</button>
+<button id="keyDown">Key down [G]</button>
+<button id="longPress">Long press</button>
+```
+
+JavaScript
 ``` JS
     const onClick = document.getElementById('onClick');
     const doubleClick = document.getElementById('doubleClick');
@@ -45,14 +53,15 @@ Met deze code heb ik ervoor gezorgd dat als er een click, double click of keydow
 ```
 ## MotionDevice
 
+HTML
 ``` HTML
-      <span id="accelerationCords"></span>
+<span id="accelerationCords"></span>
 
-      <button id="requestDeviceMotion" class="device-motion">
-        Device motion
-      </button>
+ <button id="requestDeviceMotion" class="device-motion">
+   Device motion
+ </button>
 ```
-
+JavaScript
 ``` JS
  if ( location.protocol != "https:" ) {
         location.href = "https:" + window.location.href.substring( window.location.protocol.length );
