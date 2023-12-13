@@ -1,6 +1,7 @@
 link: [live pagina](https://nadirelm.github.io/fix-the-flow-ui-events/)
 
 ## Schets
+![IMG_8179](https://github.com/nadirelm/fix-the-flow-ui-events/assets/89882216/fe2ee026-9bf6-4d9b-9421-685066f9f5c1)
 
 ## Analyseren
 Ik heb research gedaan op Google. Ik heb voornamelijk gekeken naar hoe DeviceMotionEvent() werkt en hoe ik die moet implementeren in mijn website. Ik heb het volgende gevonden dat mij heeft geholpen bij het meten van de x en y as:
