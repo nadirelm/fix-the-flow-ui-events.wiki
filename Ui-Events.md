@@ -6,7 +6,7 @@ Bij deze opdracht ga ik het volgende doen in javascript. Ik ga met behulp van ev
 ## Click, double click en keydown
 Met deze code heb ik ervoor gezorgd dat als er een click, double click of keydown wordt uitgevoerd de knop zelf van kleur veranderd door middel van het togglen van een class. Om de key toetewijzen heb ik de codes opgezocht, bijvoorbeeld dat keycode 71 G is. De code spreekt eigenlijk voor zich en comments zijn niet echt nodig.
 
-``
+``` JS
     const onClick = document.getElementById('onClick');
     const doubleClick = document.getElementById('doubleClick');
     const keyDown = document.getElementById('keyDown');
@@ -25,4 +25,4 @@ Met deze code heb ik ervoor gezorgd dat als er een click, double click of keydow
             keyDown.classList.toggle('green');
         }
     })
-``
+```
