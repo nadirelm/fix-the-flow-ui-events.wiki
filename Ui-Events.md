@@ -18,6 +18,9 @@ An object giving the rate of change of the device's orientation on the three ori
 [DeviceMotionEvent.interval](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/interval) Read only
 A number representing the interval of time, in milliseconds, at which data is obtained from the device.
 
+**Mijn doel**
+- Een werkende site waar de kleur wijzigd van de knop die word ingedrukt.
+- MotionDevice implementeren in de site. en x en y cords weergeven.
 
 ## Ui events
 Bij deze opdracht ga ik het volgende doen in javascript. Ik ga met behulp van eventlisteners een click, double click, key down events maken. Ik ga ook devicemotion implementeren. 
