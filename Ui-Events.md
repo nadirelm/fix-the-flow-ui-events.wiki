@@ -1,10 +1,27 @@
 link: [live pagina](https://nadirelm.github.io/fix-the-flow-ui-events/)
 
+## Schets
+
+## Analyseren
+Ik heb research gedaan op Google. Ik heb voornamelijk gekeken naar hoe DeviceMotionEvent() werkt en hoe ik die moet implementeren in mijn website. Ik heb het volgende gevonden dat mij heeft geholpen bij het meten van de x en y as:
+[DeviceMotionEvent.acceleration](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/acceleration) Read only
+An object giving the acceleration of the device on the three axis X, Y and Z. Acceleration is expressed in [m/s²](https://en.wikipedia.org/wiki/Meter_per_second_squared).
+
+[DeviceMotionEvent.accelerationIncludingGravity](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/accelerationIncludingGravity) Read only
+An object giving the acceleration of the device on the three axis X, Y and Z with the effect of gravity. Acceleration is expressed in [m/s²](https://en.wikipedia.org/wiki/Meter_per_second_squared).
+
+[DeviceMotionEvent.rotationRate](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/rotationRate) Read only
+An object giving the rate of change of the device's orientation on the three orientation axis alpha, beta and gamma. Rotation rate is expressed in degrees per seconds.
+
+[DeviceMotionEvent.interval](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/interval) Read only
+A number representing the interval of time, in milliseconds, at which data is obtained from the device.
+
+
 ## Ui events
 Bij deze opdracht ga ik het volgende doen in javascript. Ik ga met behulp van eventlisteners een click, double click, key down events maken. Ik ga ook devicemotion implementeren. 
 
 ## Click, double click en keydown
-Met deze code heb ik ervoor gezorgd dat als er een click, double click of keydown wordt uitgevoerd de knop zelf van kleur veranderd door middel van het togglen van een class. Om de key toetewijzen heb ik de codes opgezocht, bijvoorbeeld dat keycode 71 G is. De code spreekt eigenlijk voor zich en comments zijn niet echt nodig.
+Met deze code heb ik ervoor gezorgd dat als er een click, double click of keydown wordt uitgevoerd de knop zelf van kleur veranderd door middel van het togglen van een class. Om de key toetewijzen heb ik de codes opgezocht van de keys, bijvoorbeeld dat keycode 71 G is. De code spreekt eigenlijk voor zich en comments zijn niet echt nodig.
 
 ``` JS
     const onClick = document.getElementById('onClick');
@@ -26,3 +43,43 @@ Met deze code heb ik ervoor gezorgd dat als er een click, double click of keydow
         }
     })
 ```
+## MotionDevice
+
+``` HTML
+      <span id="accelerationCords"></span>
+
+      <button id="requestDeviceMotion" class="device-motion">
+        Device motion
+      </button>
+```
+
+``` JS
+ if ( location.protocol != "https:" ) {
+        location.href = "https:" + window.location.href.substring( window.location.protocol.length );
+    }
+    function permission () {
+        if ( typeof( DeviceMotionEvent ) !== "undefined" && typeof( DeviceMotionEvent.requestPermission ) === "function" ) {
+            // (optional) Do something before API request prompt.
+            DeviceMotionEvent.requestPermission()
+                .then( response => {
+                    // (optional) Do something after API prompt dismissed.
+                    if ( response == "granted" ) {
+                        window.addEventListener( "devicemotion", (e) => {
+                            setTimeout(function() {
+                                const x = e.rotationRate.beta.toFixed(1) + ' X';
+                                const y = e.rotationRate.alpha.toFixed(1) + ' Y';
+                                accelerationCords.innerHTML = x + " " + y;
+                            }, delayInMilliseconds);
+                        })
+                    }
+                })
+                .catch( console.error )
+        } else {
+            alert( "Er ging iets mis bij het ophalen van informatie." );
+        }
+    }
+    const btn = document.getElementById( "requestDeviceMotion" );
+    btn.addEventListener( "click", permission );
+```
+
+
